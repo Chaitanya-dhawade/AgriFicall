@@ -102,24 +102,23 @@ def weather_fetch(city_name):
 
 def predict_image(img, model=disease_model):
     """
-    Transforms image to tensor and predicts disease label
-    :params: image
-    :return: prediction (string)
+    Predict plant disease using the trained ResNet9 model.
     """
     transform = transforms.Compose([
-        transforms.Resize(256),
+        transforms.Resize((256, 256)),
         transforms.ToTensor(),
     ])
-    image = Image.open(io.BytesIO(img))
+
+    image = Image.open(io.BytesIO(img)).convert("RGB")
     img_t = transform(image)
     img_u = torch.unsqueeze(img_t, 0)
 
-    # Get predictions from model
-    yb = model(img_u)
-    # Pick index with highest probability
-    _, preds = torch.max(yb, dim=1)
+    # Efficient inference without gradient calculations
+    with torch.inference_mode():
+        yb = model(img_u)
+        _, preds = torch.max(yb, dim=1)
+
     prediction = disease_classes[preds[0].item()]
-    # Retrieve the class label
     return prediction
 
 # ===============================================================================================
