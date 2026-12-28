@@ -1,8 +1,9 @@
-Data_to_consider/
-References/
-TEST_Project/
-.ipynb_checkpoints/
-.vscode/
+venv/
+venv313/
 __pycache__/
-New Plant Diseases Dataset(Augmented)/
-Docs/
+*.pyc
+.env
+.env.*
+!.env.example
+models/RandomForest_new.pkl
+models/RandomForest_old_backup.pkl
