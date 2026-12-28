@@ -61,11 +61,24 @@ disease_classes = ['Apple___Apple_scab',
                    'Tomato___healthy']
 
 disease_model_path = 'models/plant_disease_model.pth'
-disease_model = ResNet9(3, len(disease_classes))
-disease_model.load_state_dict(torch.load(
-    disease_model_path, map_location=torch.device('cpu')))
-disease_model.eval()
+disease_model = None
 
+
+def load_disease_model():
+    global disease_model
+
+    if disease_model is None:
+        disease_model = ResNet9(3, len(disease_classes))
+        disease_model.load_state_dict(
+            torch.load(
+                disease_model_path,
+                map_location=torch.device('cpu'),
+                weights_only=True
+            )
+        )
+        disease_model.eval()
+
+    return disease_model
 
 # Loading crop recommendation model
 
@@ -101,8 +114,8 @@ def weather_fetch(city_name):
     else:
         return None
 
-
-def predict_image(img, model=disease_model):
+def predict_image(img):
+    model = load_disease_model()
     """
     Predict plant disease using the trained ResNet9 model.
     """
