@@ -10,6 +10,8 @@ import config
 import pickle
 import io
 import torch
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
 from torchvision import transforms
 from PIL import Image
 from utils.model import ResNet9
